@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-size: 80%;
+  }
+  body {
+    text-align: center;
+  }
+}

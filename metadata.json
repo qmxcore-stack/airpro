@@ -1,0 +1,6 @@
+{
+  "name": "AirPro Landing Page",
+  "description": "Professional air conditioning service, repair, and installation landing page for KL & Selangor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
