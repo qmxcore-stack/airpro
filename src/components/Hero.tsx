@@ -46,10 +46,18 @@ export function Hero() {
       
       {/* Banner Image - Full Size & Uncropped */}
       <div className="w-full relative z-10 flex justify-center bg-[#f8f9fc]">
+        {/* Mobile Image */}
         <img 
           src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-19-2026-12_35_01-AM.png" 
-          alt="Banner AirPro" 
-          className="w-full max-w-5xl h-auto object-contain block mx-auto shadow-sm"
+          alt="Banner AirPro Mobile" 
+          className="w-full h-auto object-contain block md:hidden"
+          referrerPolicy="no-referrer"
+        />
+        {/* Desktop Image */}
+        <img 
+          src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/12/Gemini_Generated_Image_09a612dce3f1bb98-scaled.jpeg" 
+          alt="Banner AirPro Desktop" 
+          className="w-full h-auto object-contain hidden md:block"
           referrerPolicy="no-referrer"
         />
       </div>
