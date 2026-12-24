@@ -1,5 +1,8 @@
 import { motion } from "motion/react";
 import { MessageCircle, MapPin, Wind } from "lucide-react";
+import { ReliableImage } from "./ReliableImage";
+import logoWebp from "../assets/images/airpro-logo.webp";
+import logoPng from "../assets/images/airpro-logo.png";
 
 export function Contact() {
   return (
@@ -76,7 +79,17 @@ export function Contact() {
         
         <div className="container mx-auto px-4 text-center max-w-4xl relative z-10 flex flex-col items-center">
           <div className="flex items-center justify-center mb-4">
-            <img src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-18-2026-12_11_53-AM.png" alt="AirPro Logo" className="h-16 md:h-24 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity" />
+            <ReliableImage
+              src={logoPng}
+              webpSrc={logoWebp}
+              alt="AirPro Logo"
+              width={480}
+              height={320}
+              className="h-16 md:h-24 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
+              fallbackContent={
+                <span className="text-3xl font-black text-[#0a4aa8] tracking-tight">AirPro</span>
+              }
+            />
           </div>
           <p className="text-slate-600 font-semibold tracking-widest uppercase text-sm mb-8">Pasang • Servis • Baiki Aircond</p>
           <p className="text-slate-600 text-sm">© {new Date().getFullYear()} AirPro. Hak cipta terpelihara.</p>

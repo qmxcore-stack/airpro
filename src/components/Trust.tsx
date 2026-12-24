@@ -1,10 +1,18 @@
 import { motion } from "motion/react";
 import { Star } from "lucide-react";
-import malayMan1 from "../assets/images/malay_man_1_1787239864818.jpg";
-import malayWomanHijab from "../assets/images/malay_woman_hijab_1787239880166.jpg";
-import chineseMan from "../assets/images/chinese_man_1787239891592.jpg";
-import malayMan2 from "../assets/images/malay_man_2_1787239900936.jpg";
-import chineseWoman from "../assets/images/chinese_woman_1787239914634.jpg";
+import { ReliableImage } from "./ReliableImage";
+import brandsWebp from "../assets/images/brands-logos.webp";
+import brandsPng from "../assets/images/brands-logos.png";
+import farisWebp from "../assets/images/avatar-faris.webp";
+import farisJpg from "../assets/images/avatar-faris.jpg";
+import aisyahWebp from "../assets/images/avatar-aisyah.webp";
+import aisyahJpg from "../assets/images/avatar-aisyah.jpg";
+import danielWebp from "../assets/images/avatar-daniel.webp";
+import danielJpg from "../assets/images/avatar-daniel.jpg";
+import amirulWebp from "../assets/images/avatar-amirul.webp";
+import amirulJpg from "../assets/images/avatar-amirul.jpg";
+import michelleWebp from "../assets/images/avatar-michelle.webp";
+import michelleJpg from "../assets/images/avatar-michelle.jpg";
 
 const GoogleIcon = () => (
   <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
@@ -16,11 +24,11 @@ const GoogleIcon = () => (
 );
 
 const testimonials = [
-  { name: "Muhammad Faris", image: malayMan1, text: "Technician datang ikut masa yang dijanjikan. Terangkan dulu masalah aircond dan apa yang perlu dibuat. Kerja pun kemas, tak terburu-buru." },
-  { name: "Siti Aisyah", image: malayWomanHijab, text: "Aircond rumah saya dah lama tak servis, memang banyak kotoran. Lepas buat cleaning, airflow rasa lebih baik. Staff pun senang nak berurusan." },
-  { name: "Daniel Lim", image: chineseMan, text: "Good service and very professional. They checked the aircond properly before explaining the problem. Price was also reasonable." },
-  { name: "Amirul Hakim", image: malayMan2, text: "Saya suka sebab technician tak terus suruh tukar barang. Dia check dulu dan explain apa masalahnya. Senang kita nak buat keputusan." },
-  { name: "Michelle Tan", image: chineseWoman, text: "Very responsive and easy to deal with. Technician arrived on time and completed the repair quite quickly. Will use their service again." }
+  { name: "Muhammad Faris", initials: "MF", webp: farisWebp, image: farisJpg, text: "Technician datang ikut masa yang dijanjikan. Terangkan dulu masalah aircond dan apa yang perlu dibuat. Kerja pun kemas, tak terburu-buru." },
+  { name: "Siti Aisyah", initials: "SA", webp: aisyahWebp, image: aisyahJpg, text: "Aircond rumah saya dah lama tak servis, memang banyak kotoran. Lepas buat cleaning, airflow rasa lebih baik. Staff pun senang nak berurusan." },
+  { name: "Daniel Lim", initials: "DL", webp: danielWebp, image: danielJpg, text: "Good service and very professional. They checked the aircond properly before explaining the problem. Price was also reasonable." },
+  { name: "Amirul Hakim", initials: "AH", webp: amirulWebp, image: amirulJpg, text: "Saya suka sebab technician tak terus suruh tukar barang. Dia check dulu dan explain apa masalahnya. Senang kita nak buat keputusan." },
+  { name: "Michelle Tan", initials: "MT", webp: michelleWebp, image: michelleJpg, text: "Very responsive and easy to deal with. Technician arrived on time and completed the repair quite quickly. Will use their service again." }
 ];
 
 export function Trust() {
@@ -32,11 +40,19 @@ export function Trust() {
           <p className="text-slate-500 font-semibold tracking-widest uppercase text-sm">Jenama Yang Biasa Kami Kendalikan</p>
         </div>
         <div className="flex justify-center max-w-5xl mx-auto transition-opacity duration-500">
-          <img 
-            src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/Untitled-18-August-2026-at-23.57.04-scaled.png" 
-            alt="Jenama Aircond Yang Dikendalikan" 
+          <ReliableImage
+            src={brandsPng}
+            webpSrc={brandsWebp}
+            alt="Jenama Aircond Yang Dikendalikan"
+            width={1599}
+            height={313}
+            pictureClassName="w-full block"
             className="w-full h-auto object-contain"
-            referrerPolicy="no-referrer"
+            fallbackContent={
+              <p className="text-slate-600 font-semibold tracking-wider text-sm py-4">
+                Daikin • Panasonic • Acson • York • Mitsubishi • Sharp • Midea • Haier • Samsung • Fujitsu • Carrier
+              </p>
+            }
           />
         </div>
       </section>
@@ -73,7 +89,23 @@ export function Trust() {
               className="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col items-center text-center"
             >
               <div className="flex flex-col items-center gap-3 mb-5">
-                <img src={t.image} alt={t.name} className="w-14 h-14 rounded-full shadow-sm mx-auto" />
+                <ReliableImage
+                  src={t.image}
+                  webpSrc={t.webp}
+                  alt={t.name}
+                  width={168}
+                  height={168}
+                  className="w-14 h-14 rounded-full shadow-sm mx-auto object-cover"
+                  fallbackContent={
+                    <div
+                      role="img"
+                      aria-label={t.name}
+                      className="w-14 h-14 rounded-full shadow-sm mx-auto bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm"
+                    >
+                      {t.initials}
+                    </div>
+                  }
+                />
                 <div className="text-center">
                   <p className="font-bold text-slate-900 text-center">{t.name}</p>
                   <div className="flex justify-center text-amber-400 mt-1">

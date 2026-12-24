@@ -1,5 +1,12 @@
 import { motion } from "motion/react";
 import { Search, MessageSquare, ShieldCheck, Wrench, CheckCircle2, Home, Settings2, Clock, CheckCircle, Wind, Droplets, CalendarCheck, Building2 } from "lucide-react";
+import { ReliableImage } from "./ReliableImage";
+import logoWebp from "../assets/images/airpro-logo.webp";
+import logoPng from "../assets/images/airpro-logo.png";
+import heroMobileWebp from "../assets/images/hero-mobile.webp";
+import heroMobileJpg from "../assets/images/hero-mobile.jpg";
+import heroDesktopWebp from "../assets/images/hero-desktop.webp";
+import heroDesktopJpg from "../assets/images/hero-desktop.jpg";
 
 // WhatsApp Icon
 const WhatsAppIcon = ({ className }: { className?: string }) => (
@@ -28,7 +35,21 @@ export function Header() {
     <header className="sticky top-0 w-full z-50 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-xs">
       <div className="container mx-auto px-4 md:px-8 h-20 md:h-24 flex items-center justify-between">
         <div className="flex items-center">
-          <img src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-18-2026-12_11_53-AM.png" alt="AirPro Logo" className="h-16 md:h-20 w-auto object-contain block md:hidden lg:block" />
+          <ReliableImage
+            src={logoPng}
+            webpSrc={logoWebp}
+            alt="AirPro Logo"
+            width={480}
+            height={320}
+            priority
+            pictureClassName="block md:hidden lg:block"
+            className="h-16 md:h-20 w-auto object-contain"
+            fallbackContent={
+              <span className="text-2xl font-black text-[#0a4aa8] tracking-tight block md:hidden lg:block">
+                AirPro
+              </span>
+            }
+          />
         </div>
         <a href="https://wa.me/60172450285?text=Salam%20Saya%20nak%20check%20aircond" target="_blank" rel="noopener noreferrer" className="bg-[#25D366] hover:bg-[#20bd5a] text-white px-5 sm:px-8 py-2.5 sm:py-3.5 rounded-full text-base sm:text-lg font-bold transition-colors flex items-center gap-2 shadow-sm">
           <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7" />
@@ -44,21 +65,43 @@ export function Hero() {
   return (
     <section className="relative bg-[#f8f9fc] flex flex-col pt-0">
       
-      {/* Banner Image - Full Size & Uncropped */}
+      {/* Banner Image - Full Size & Uncropped (Single responsive download via <picture>) */}
       <div className="w-full relative z-10 flex justify-center bg-[#f8f9fc]">
-        {/* Mobile Image */}
-        <img 
-          src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/09/ChatGPT-Image-Sep-19-2026-12_35_01-AM.png" 
-          alt="Banner AirPro Mobile" 
-          className="w-full h-auto object-contain block md:hidden"
-          referrerPolicy="no-referrer"
-        />
-        {/* Desktop Image */}
-        <img 
-          src="https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/12/Gemini_Generated_Image_09a612dce3f1bb98-scaled.jpeg" 
-          alt="Banner AirPro Desktop" 
-          className="w-full h-auto object-contain hidden md:block"
-          referrerPolicy="no-referrer"
+        <ReliableImage
+          src={heroMobileJpg}
+          sources={[
+            {
+              media: "(min-width: 768px)",
+              srcSet: heroDesktopWebp,
+              type: "image/webp",
+              width: 1920,
+              height: 1080,
+            },
+            {
+              media: "(min-width: 768px)",
+              srcSet: heroDesktopJpg,
+              type: "image/jpeg",
+              width: 1920,
+              height: 1080,
+            },
+            {
+              srcSet: heroMobileWebp,
+              type: "image/webp",
+              width: 941,
+              height: 1672,
+            },
+          ]}
+          alt="Banner AirPro"
+          width={941}
+          height={1672}
+          priority
+          pictureClassName="w-full block"
+          className="w-full h-auto object-contain block"
+          fallbackContent={
+            <div className="w-full py-24 px-6 bg-gradient-to-b from-[#e8f0fe] to-[#f8f9fc] text-center">
+              <p className="text-2xl md:text-4xl font-black text-[#0a4aa8]">AirPro — Servis &amp; Pemasangan Aircond</p>
+            </div>
+          }
         />
       </div>
 

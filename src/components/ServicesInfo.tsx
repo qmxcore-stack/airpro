@@ -1,5 +1,16 @@
 import { motion } from "motion/react";
 import { ThermometerSun, Droplets, Volume2, Wind, PowerOff, ShieldCheck } from "lucide-react";
+import { ReliableImage } from "./ReliableImage";
+import problemTakSejukWebp from "../assets/images/problem-tak-sejuk.webp";
+import problemTakSejukJpg from "../assets/images/problem-tak-sejuk.jpg";
+import problemKeluarAirWebp from "../assets/images/problem-keluar-air.webp";
+import problemKeluarAirJpg from "../assets/images/problem-keluar-air.jpg";
+import problemBerbauWebp from "../assets/images/problem-berbau.webp";
+import problemBerbauJpg from "../assets/images/problem-berbau.jpg";
+import problemBunyiWebp from "../assets/images/problem-bunyi.webp";
+import problemBunyiJpg from "../assets/images/problem-bunyi.jpg";
+import problemTakHidupWebp from "../assets/images/problem-tak-hidup.webp";
+import problemTakHidupJpg from "../assets/images/problem-tak-hidup.jpg";
 
 // WhatsApp Icon
 const WhatsAppIcon = ({ className }: { className?: string }) => (
@@ -9,11 +20,11 @@ const WhatsAppIcon = ({ className }: { className?: string }) => (
 );
 
 const problems = [
-  { icon: ThermometerSun, image: "https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-19-2026-12_11_22-AM.png", title: "Aircond Dah Tak Sejuk", desc: "Kadang-kadang disebabkan kotoran, aliran udara yang kurang baik atau masalah pada komponen tertentu." },
-  { icon: Droplets, image: "https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-19-2026-12_20_34-AM.png", title: "Aircond Keluar Air", desc: "Punca biasa ialah saluran saliran tersumbat, coil kotor atau pemasangan yang tidak sempurna." },
-  { icon: Wind, image: "https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-19-2026-12_22_01-AM.png", title: "Aircond Berbau Kurang Menyenangkan", desc: "Bau hapak atau busuk biasanya berpunca daripada kotoran, habuk atau kulat pada filter dan coil." },
-  { icon: Volume2, image: "https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/ChatGPT-Image-Aug-19-2026-12_23_11-AM.png", title: "Aircond Bunyi Tidak Normal", desc: "Bunyi bising, ketukan atau geseran mungkin tanda komponen longgar atau masalah pada motor kipas." },
-  { icon: PowerOff, image: "https://kitkecemasanhomeopathy.com/wp-content/uploads/2026/08/2c259de9-c78d-4af1-a48a-2f01a9cd5a13.png", title: "Aircond Tak Hidup Atau Kerap Mati", desc: "Masalah pada suis, wiring, board atau sensor boleh menyebabkan aircond tak berfungsi dengan baik." },
+  { icon: ThermometerSun, webp: problemTakSejukWebp, image: problemTakSejukJpg, title: "Aircond Dah Tak Sejuk", desc: "Kadang-kadang disebabkan kotoran, aliran udara yang kurang baik atau masalah pada komponen tertentu." },
+  { icon: Droplets, webp: problemKeluarAirWebp, image: problemKeluarAirJpg, title: "Aircond Keluar Air", desc: "Punca biasa ialah saluran saliran tersumbat, coil kotor atau pemasangan yang tidak sempurna." },
+  { icon: Wind, webp: problemBerbauWebp, image: problemBerbauJpg, title: "Aircond Berbau Kurang Menyenangkan", desc: "Bau hapak atau busuk biasanya berpunca daripada kotoran, habuk atau kulat pada filter dan coil." },
+  { icon: Volume2, webp: problemBunyiWebp, image: problemBunyiJpg, title: "Aircond Bunyi Tidak Normal", desc: "Bunyi bising, ketukan atau geseran mungkin tanda komponen longgar atau masalah pada motor kipas." },
+  { icon: PowerOff, webp: problemTakHidupWebp, image: problemTakHidupJpg, title: "Aircond Tak Hidup Atau Kerap Mati", desc: "Masalah pada suis, wiring, board atau sensor boleh menyebabkan aircond tak berfungsi dengan baik." },
 ];
 
 export function ServicesInfo() {
@@ -48,11 +59,16 @@ export function ServicesInfo() {
               >
                 {/* Visual Area */}
                 <div className="h-32 w-full flex items-center justify-center p-6 relative overflow-hidden bg-slate-50">
-                  <img 
-                    src={p.image} 
-                    alt={p.title} 
+                  <ReliableImage
+                    src={p.image}
+                    webpSrc={p.webp}
+                    alt={p.title}
+                    width={800}
+                    height={533}
                     className="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-80"
-                    referrerPolicy="no-referrer"
+                    fallbackContent={
+                      <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-slate-100" aria-hidden="true" />
+                    }
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-white via-white/80 to-transparent"></div>
                   
